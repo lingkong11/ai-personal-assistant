@@ -115,6 +115,17 @@
             <artifactId>jackson-databind</artifactId>
             <version>3.1.8</version>
         </dependency>
+        <!-- Resilience4j：限流(Bulkhead)+熔断(CircuitBreaker)，core 为传递依赖 -->
+        <dependency>
+            <groupId>io.github.resilience4j</groupId>
+            <artifactId>resilience4j-circuitbreaker</artifactId>
+            <version>2.4.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.github.resilience4j</groupId>
+            <artifactId>resilience4j-bulkhead</artifactId>
+            <version>2.4.0</version>
+        </dependency>
     </dependencies>
 
     <build>
