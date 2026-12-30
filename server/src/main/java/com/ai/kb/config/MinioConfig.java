@@ -35,6 +35,9 @@ public class MinioConfig {
     /** 启动时是否自动创建 Bucket */
     private boolean autoCreateBucket = true;
 
+    /** 文件系统降级目录（MinIO 不可用时文档落盘位置） */
+    private String fallbackDir = "./minio-data";
+
     /**
      * 创建 MinioClient Bean
      */

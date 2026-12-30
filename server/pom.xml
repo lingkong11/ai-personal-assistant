@@ -7,23 +7,25 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.0</version>
+        <version>3.4.5</version>
         <relativePath/>
     </parent>
 
     <groupId>com.ai</groupId>
-    <artifactId>knowledge-base</artifactId>
-    <version>1.0.0</version>
-    <name>AI Knowledge Base System</name>
-    <description>Enterprise AI Knowledge Base with RAG</description>
+    <artifactId>ai-personal-assistant</artifactId>
+    <version>3.0.0</version>
+    <name>AI Personal Assistant</name>
+    <description>AI Personal Assistant with Agent, tool calling, RAG and knowledge base (Spring AI Alibaba)</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <maven.compiler.release></maven.compiler.release>
-        <!-- JJWT 版本（已验证兼容 Java 17 + Boot 3.x） -->
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>21</maven.compiler.release>
+        <!-- JJWT 版本（已验证兼容 Java 17+ / Boot 3.x） -->
         <jjwt.version>0.12.3</jjwt.version>
+        <!-- Spring AI Alibaba（1.0.0.2 对应 Spring AI 1.0.0 + Spring Boot 3.4.x） -->
+        <spring-ai-alibaba.version>1.0.0.2</spring-ai-alibaba.version>
     </properties>
 
     <dependencies>
@@ -74,6 +76,13 @@
             <artifactId>jjwt-jackson</artifactId>
             <version>${jjwt.version}</version>
             <scope>runtime</scope>
+        </dependency>
+
+        <!-- ─── Spring AI Alibaba（DashScope / Qwen 大模型 + Tool Calling） ── -->
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-starter-dashscope</artifactId>
+            <version>${spring-ai-alibaba.version}</version>
         </dependency>
 
         <!-- ─── Lombok ───────────────────────────────────────────────── -->
@@ -155,7 +164,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.11</version>
+                <version>0.8.12</version>
                 <executions>
                     <execution>
                         <goals>

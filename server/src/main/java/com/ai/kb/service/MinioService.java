@@ -31,8 +31,11 @@ public class MinioService {
     /** 是否启用文件系统降级模式（MinIO 连接失败时自动启用） */
     private volatile boolean useFileSystemFallback = true;
 
-    /** 文件系统降级模式的数据目录 */
-    private static final String FALLBACK_DATA_DIR = "D:\\QClaw_workspace\\code\\ai-knowledge-base\\minio-data";
+    /** 文件系统降级模式的数据目录（可在 minio.fallback-dir 配置，默认 ./minio-data） */
+    private String fallbackDataDir() {
+        return minioConfig.getFallbackDir() == null || minioConfig.getFallbackDir().isBlank()
+                ? "./minio-data" : minioConfig.getFallbackDir();
+    }
 
     /**
      * 启动时检查 MinIO 可用性，失败则启用文件系统降级模式
@@ -62,7 +65,7 @@ public class MinioService {
             useFileSystemFallback = true;
             // 确保降级目录存在
             try {
-                Files.createDirectories(Paths.get(FALLBACK_DATA_DIR));
+                Files.createDirectories(Paths.get(fallbackDataDir()));
             } catch (IOException ex) {
                 log.error("[MinIO] 无法创建降级目录: {}", ex.getMessage());
             }
@@ -176,7 +179,7 @@ public class MinioService {
     public String getPresignedUrl(String objectName, int expiryHours) {
         if (useFileSystemFallback) {
             // 文件系统模式下返回本地文件路径
-            return "file:///" + FALLBACK_DATA_DIR.replace("\\", "/") + "/" + objectName;
+            return "file:///" + fallbackDataDir().replace("\\", "/") + "/" + objectName;
         }
         try {
             return minioClient.getPresignedObjectUrl(GetPresignedObjectUrlArgs.builder()
@@ -209,7 +212,7 @@ public class MinioService {
     private Path getFallbackPath(String objectName) {
         // 将 objectName 中的 "/" 转换为系统路径分隔符
         String sanitized = objectName.replace("/", File.separator);
-        return Paths.get(FALLBACK_DATA_DIR, sanitized);
+        return Paths.get(fallbackDataDir(), sanitized);
     }
 
     private void uploadToFileSystem(String objectName, byte[] content) {

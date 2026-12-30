@@ -3,7 +3,19 @@ server:
 
 spring:
   application:
-    name: ai-knowledge-base
+    name: ai-personal-assistant
+
+  # 排除 DashScope 自动装配（其自动装配要求必须配置 API Key，否则启动失败）。
+  # 改由 com.ai.kb.agent.AgentModelConfig 按条件（assistant.dashscope.api-key 非空）手动装配。
+  autoconfigure:
+    exclude:
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeChatAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAgentAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeImageAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAudioSpeechAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAudioTranscriptionAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeRerankAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeEmbeddingAutoConfiguration
 
   datasource:
     url: jdbc:postgresql://localhost:5432/knowledge_base?stringtype=unspecified
@@ -53,6 +65,15 @@ llm:
   temperature: ${LLM_TEMPERATURE:0.7}
   max_tokens: ${LLM_MAX_TOKENS:2000}
   provider: ${LLM_PROVIDER:deepseek}
+
+# ─── AI 个人助理（Agent / Spring AI Alibaba）配置 ────────────────
+assistant:
+  dashscope:
+    # 留空 = 不调用大模型：Agent 自动切换到本地 Mock 规则引擎（仍会调用工具：知识库检索/笔记/时间/计算）
+    # 配置后启用 Spring AI Alibaba ChatClient + Tool Calling（Qwen 系列模型）
+    api-key: "${DASHSCOPE_API_KEY:}"
+    model: ${ASSISTANT_MODEL:qwen-plus}
+    temperature: ${ASSISTANT_TEMPERATURE:0.7}
 
 # ─── RAG 配置 ───────────────────────────────────────────────────
 rag:
