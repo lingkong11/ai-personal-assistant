@@ -221,7 +221,7 @@ curl -s -X POST http://localhost:8081/api/agent/chat \
 cd server && mvn test
 ```
 
-共 **58 个测试**（JaCoCo 生成覆盖率报告 `server/target/site/jacoco/index.html`）：
+共 **67 个测试**（JaCoCo 生成覆盖率报告 `server/target/site/jacoco/index.html`）：
 
 | 测试类 | 覆盖点 |
 | --- | --- |
@@ -233,6 +233,8 @@ cd server && mvn test
 | `MockAgentBrainTest` | 意图识别 → 工具调用 → 回答文本（时间/计算/记笔记/列笔记/知识库/兜底提示） |
 | `CalculatorTest` | 优先级、括号、小数、一元负号、全角符号、除零、非法表达式 |
 | `AgentNoteServiceTest` | 内容/标签清洗、空内容校验、关键字搜索、删除存在性判断 |
+| `ProfileServiceTest`（4） | 个人资料查重（邮箱/用户名）、改密（旧密码校验、长度、加密保存）、用户不存在 |
+| `ArchitectureTest`（5 条规则） | controller 不依赖 repository；service 不依赖 controller；repository 不依赖 service；`agent.tool` 不依赖 controller/repository；顶层类命名约定 |
 
 ## 目录结构
 
@@ -273,10 +275,12 @@ ai-personal-assistant/
 
 ## 文档
 
-- [docs/AGENT.md](docs/AGENT.md) — Agent 架构、时序、工具写法、记忆、降级策略
-- [docs/PRD-2026-v2.0.md](docs/PRD-2026-v2.0.md) — 需求文档
-- [docs/UI-DESIGN-v2.0.md](docs/UI-DESIGN-v2.0.md) — UI 设计规范
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — 部署说明
+- [docs/DESIGN.md](docs/DESIGN.md) — 学习型设计蓝图：场景地图（S1–S8）、方案对比、路线图、已知边界
+- [docs/ARCH-SPEC.md](docs/ARCH-SPEC.md) — 架构与实现规范：分层、Agent 开发规则、知识库权限、测试规范、PR 自检
+- [openspec/](openspec/) — SDD 规格：`specs/`（agent-chat / rag-qa / document-ingest 行为契约）· `changes/archive/`（变更历史）
+- [docs/cases/](docs/cases/) — 案例卡：C1 Agent 工具调用与轨迹 / C2 RAG 问答、来源与权限 / C3 引擎降级
+- [docs/PRD-2026-v2.0.md](docs/PRD-2026-v2.0.md) · [docs/PROJECT-PLAN-v2.0.md](docs/PROJECT-PLAN-v2.0.md) — v2.0 产品文档
+- [docs/TEST-REPORT.md](docs/TEST-REPORT.md) — 测试报告
 
 ## License
 

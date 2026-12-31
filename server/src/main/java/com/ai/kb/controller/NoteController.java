@@ -1,6 +1,7 @@
 package com.ai.kb.controller;
 
 import com.ai.kb.dto.ApiResponse;
+import com.ai.kb.dto.CreateNoteRequest;
 import com.ai.kb.entity.AgentNote;
 import com.ai.kb.entity.User;
 import com.ai.kb.service.AgentNoteService;
@@ -55,11 +56,5 @@ public class NoteController {
             return ResponseEntity.ok(ApiResponse.notFound("笔记不存在或无权访问"));
         }
         return ResponseEntity.ok(ApiResponse.success());
-    }
-
-    @Data
-    public static class CreateNoteRequest {
-        private String content;
-        private String tags;
     }
 }

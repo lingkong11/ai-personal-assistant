@@ -1,6 +1,8 @@
 package com.ai.kb.controller;
 
 import com.ai.kb.dto.ApiResponse;
+import com.ai.kb.dto.GrantPermissionRequest;
+import com.ai.kb.dto.KnowledgeBaseVO;
 import com.ai.kb.entity.KnowledgeBase;
 import com.ai.kb.entity.KnowledgeBasePermission;
 import com.ai.kb.entity.User;
@@ -156,47 +158,4 @@ public class KnowledgeBaseController {
         permissionService.revokePermission(id, targetUserId, user.getId());
         return ResponseEntity.ok(ApiResponse.success());
     }
-
-    // ═══════════════════════════════════════════════════════════════
-    // 内部 DTO
-    // ═══════════════════════════════════════════════════════════════
-
-    /**
-     * 知识库视图对象（包含基本信息 + 当前用户权限级别）
-     */
-    public record KnowledgeBaseVO(
-            UUID id,
-            String name,
-            String description,
-            UUID ownerId,
-            UUID categoryId,
-            String embeddingModel,
-            Integer chunkSize,
-            Integer chunkOverlap,
-            String status,
-            Integer documentCount,
-            Integer chunkCount,
-            String permissionLevel,  // OWNER / EDITOR / VIEWER
-            java.time.LocalDateTime createdAt,
-            java.time.LocalDateTime updatedAt
-    ) {
-        public KnowledgeBaseVO(KnowledgeBase kb, String permissionLevel) {
-            this(
-                    kb.getId(), kb.getName(), kb.getDescription(),
-                    kb.getOwnerId(), kb.getCategoryId(),
-                    kb.getEmbeddingModel(), kb.getChunkSize(), kb.getChunkOverlap(),
-                    kb.getStatus(), kb.getDocumentCount(), kb.getChunkCount(),
-                    permissionLevel,
-                    kb.getCreatedAt(), kb.getUpdatedAt()
-            );
-        }
-    }
-
-    /**
-     * 授权请求 DTO
-     */
-    public record GrantPermissionRequest(
-            UUID userId,
-            KnowledgeBasePermission.Permission permission
-    ) {}
 }
